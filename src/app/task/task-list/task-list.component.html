@@ -1,0 +1,15 @@
+<!-- <h1>Task List</h1>
+<ul>
+  <li *ngFor="let task of tasks" [class.completed]="task.isCompleted" [class.pending]="!task.isCompleted">
+    <input type="checkbox" [checked]="task.isCompleted" (change)="toggleTask(task)" />
+    {{ task.task }}
+    <button class="edit" (click)="editTask(task)" [disabled]="task.isCompleted">Edit</button>
+  </li>
+</ul> -->
+
+<div *ngFor="let task of tasks">
+  <p [ngClass]="{ 'completed': task.isCompleted }">{{ task.task }}</p>
+  <button (click)="toggleTask(task)">Mark {{ task.isCompleted ? 'Incomplete' : 'Complete' }}</button>
+  <button (click)="editTask(task)">Edit</button>
+  <button (click)="deleteTaskLocally(task.id)">Delete</button>
+</div>

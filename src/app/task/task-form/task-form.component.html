@@ -1,0 +1,26 @@
+<!-- <form action="" [formGroup]="form">
+    <div>
+        <label for="">Description</label>
+        <input type="text" name="" id="" formControlName="description">
+    </div>
+  
+    <div>
+        <label for="">Status</label>
+        <input type="checkbox" name="" id="" formControlName="isCompleted">
+    </div>
+  
+    <button type="submit" *ngIf="!editYN" (click)="addTask()">Add</button>
+    <button type="submit" *ngIf="editYN" (click)="updateTask()">Update</button>
+  </form>
+
+   -->
+
+   <form>
+    <input type="text" placeholder="Task" [(ngModel)]="task.task" name="task" required>
+    <input type="text" placeholder="Description" [(ngModel)]="task.description" name="description">
+  
+    <button type="button" (click)="task.id ? updateTask() : addTask()">
+      {{ task.id ? 'Update Task' : 'Add Task' }}
+    </button>
+  </form>
+  
